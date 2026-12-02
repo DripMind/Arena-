@@ -1,0 +1,41 @@
+{
+  "name": "Bac à Sable Universel",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20",
+      "nodeGypDependencies": true
+    },
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "yzhang.markdown-all-in-one",
+        "redhat.vscode-yaml",
+        "github.vscode-github-actions"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "editor.formatOnSave": true,
+        "editor.rulers": [100],
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": true
+      }
+    }
+  },
+  "forwardPorts": [3000, 5000, 8000, 8080, 5173],
+  "portsAttributes": {
+    "3000": { "label": "Node.js / Dev", "onAutoForward": "notify" },
+    "8000": { "label": "FastAPI", "onAutoForward": "notify" },
+    "8080": { "label": "Web statique", "onAutoForward": "openBrowser" }
+  },
+  "postCreateCommand": "pip install --upgrade pip && pip install fastapi 'uvicorn[standard]' requests pytest httpx && echo '=== Bac à Sable Universel prêt : Python' $(python --version) '| Node' $(node --version) '|' $(git --version) '==='",
+  "remoteUser": "vscode"
+}

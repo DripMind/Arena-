@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tableau de bord interactif du Bac à Sable Universel : liste dynamique des projets, pile de l'environnement et protocole de l'agent IA." />
+  <title>hello-arena — Bac à Sable Universel</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%236366f1%22/><path d=%22M28 64 L50 24 L72 64 L50 52 Z%22 fill=%22white%22/></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="grid-lines"></span>
+  </div>
+
+  <!-- ══════════ BARRE SUPÉRIEURE ══════════ -->
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Bac à Sable Universel — accueil">
+      <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="url(#g1)"/>
+        <path d="M18 41.5 L32 15 L46 41.5 L32 33.5 Z" fill="white" fill-opacity="0.96"/>
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="64" y2="64">
+            <stop stop-color="#6366f1"/><stop offset="0.55" stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="brand-text">
+        <strong>Bac à Sable Universel</strong>
+        <small>Environnement agentique · v1.0</small>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="Navigation principale">
+      <a href="#projets">Projets</a>
+      <a href="#environnement">Environnement</a>
+      <a href="#protocole">Protocole</a>
+    </nav>
+    <div class="top-actions">
+      <span class="ci-pill" title="Workflow .github/workflows/auto-check.yml">
+        <span class="pulse-dot" aria-hidden="true"></span> CI auto-check
+      </span>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Basculer le thème clair / sombre" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ══════════ HERO ══════════ -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker"><span class="kicker-dot"></span> Projet de démonstration · projects/hello-arena</p>
+        <h1 class="hero-title">Bonjour,<br /><span class="gradient-text">Arena.</span></h1>
+        <p class="hero-sub">
+          Ce tableau de bord prouve que l'environnement fonctionne : il liste dynamiquement
+          les projets du dépôt depuis un manifeste régénérable, et expose la pile complète
+          de l'atelier. Aucune configuration supplémentaire.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#projets">
+            Explorer les projets
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#protocole">Voir le protocole agent</a>
+        </div>
+        <dl class="hero-facts">
+          <div><dt>Runtime</dt><dd>Python 3.12 · Node 20</dd></div>
+          <div><dt>CI</dt><dd>syntaxe + JSON + tests</dd></div>
+          <div><dt>Env</dt><dd>Dev Container / Codespaces</dd></div>
+        </dl>
+      </div>
+
+      <div class="terminal-card" role="img" aria-label="Terminal simulé : l'agent charge AGENTS.md, analyse /projects et se déclare prêt.">
+        <div class="terminal-head">
+          <span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span>
+          <span class="terminal-title">arena — session</span>
+        </div>
+        <pre id="terminal-output" class="terminal-body" aria-hidden="true"></pre>
+      </div>
+    </section>
+
+    <!-- ══════════ STATISTIQUES ══════════ -->
+    <section class="stats-band" aria-label="Statistiques du dépôt">
+      <div class="stat">
+        <span class="stat-value"><span data-counter data-target="10">0</span></span>
+        <span class="stat-label">Règles d'or (AGENTS.md)</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value"><span data-counter data-target="3">0</span></span>
+        <span class="stat-label">Templates prêts à l'emploi</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value"><span data-counter data-target="4">0</span></span>
+        <span class="stat-label">Utilitaires partagés</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value"><span id="stat-projects">1</span></span>
+        <span class="stat-label">Projet(s) actif(s) dans /projects</span>
+      </div>
+    </section>
+
+    <!-- ══════════ PROJETS ══════════ -->
+    <section id="projets" class="section" aria-labelledby="titre-projets">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Manifeste dynamique</p>
+          <h2 id="titre-projets" class="section-title">Projets du dépôt</h2>
+        </div>
+        <button id="reload-manifest" class="btn btn-ghost btn-small" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg>
+          Recharger le manifeste
+        </button>
+      </div>
+
+      <div class="toolbar" role="search">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Rechercher un projet</span>
+          <input id="search-input" type="text" placeholder="Rechercher un projet, un stack…  ( / )" autocomplete="off" spellcheck="false" />
+        </label>
+        <div id="filter-chips" class="chips" role="group" aria-label="Filtrer par type"></div>
+      </div>
+
+      <div id="project-grid" class="project-grid" aria-live="polite"></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8.5 11h5"/></svg>
+        <h3>Aucun projet ne correspond</h3>
+        <p>Essayez un autre mot-clé ou réinitialisez les filtres.</p>
+        <button id="reset-filters" class="btn btn-primary btn-small" type="button">Réinitialiser les filtres</button>
+      </div>
+
+      <p class="manifest-hint">
+        Source : <code>projects.json</code> — régénérable avec
+        <code>python generate_manifest.py</code>. Dernière génération : <span id="manifest-date">—</span>.
+      </p>
+    </section>
+
+    <!-- ══════════ ENVIRONNEMENT ══════════ -->
+    <section id="environnement" class="section" aria-labelledby="titre-env">
+      <p class="section-kicker">Pile complète</p>
+      <h2 id="titre-env" class="section-title">L'environnement, de A à Z</h2>
+      <div class="env-grid">
+        <article class="env-card">
+          <div class="env-icon env-icon-py"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4a3 3 0 0 1 3 3v4H8V6a3 3 0 0 1 2-3z"/><path d="M14 21h-4a3 3 0 0 1-3-3v-4h9v4a3 3 0 0 1-2 3z"/><path d="M8 10H5m16 4h-3"/></svg></div>
+          <h3>Python 3.12</h3>
+          <p>FastAPI, Uvicorn, Pydantic, pytest préinstallés dans le devcontainer. Utilitaires stdlib-only dans <code>shared_utils/</code>.</p>
+          <span class="tag">API · Scripts · Data</span>
+        </article>
+        <article class="env-card">
+          <div class="env-icon env-icon-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.5 7v10L12 22l8.5-5V7L12 2z"/><path d="M12 22V12M3.5 7 12 12l8.5-5"/></svg></div>
+          <h3>Node.js 20 LTS</h3>
+          <p>Runtime serveur moderne, runner de tests natif <code>node --test</code>, template serveur zéro dépendance inclus.</p>
+          <span class="tag">API · Tooling · Temps réel</span>
+        </article>
+        <article class="env-card">
+          <div class="env-icon env-icon-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.3 7.3 15.7 10.7M8.3 16.7l7.4-3.4"/></svg></div>
+          <h3>GitHub Actions</h3>
+          <p><code>auto-check.yml</code> : compileall Python, <code>node --check</code>, validation JSON et pytest à chaque push.</p>
+          <span class="tag">CI · Non-régression</span>
+        </article>
+        <article class="env-card">
+          <div class="env-icon env-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+          <h3>Dev Container</h3>
+          <p>Docker universel prêt pour Codespaces ou VS Code local : Python, Node, Git, GH CLI, extensions IDE incluses.</p>
+          <span class="tag">Cloud · Local · Reproductible</span>
+        </article>
+        <article class="env-card">
+          <div class="env-icon env-icon-tpl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg></div>
+          <h3>3 Templates</h3>
+          <p><code>web-html-tailwind</code>, <code>python-fastapi</code>, <code>nodejs-app</code> — chacun testé, documenté et copiable en une commande.</p>
+          <span class="tag">Web · API · Serveur</span>
+        </article>
+        <article class="env-card">
+          <div class="env-icon env-icon-util"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L13.5 10l-2-2 3.2-1.7z"/></svg></div>
+          <h3>shared_utils ×4</h3>
+          <p><code>file_manager</code>, <code>api_client</code>, <code>scraper</code>, <code>data_utils</code> — briques stdlib réutilisables dans tout projet.</p>
+          <span class="tag">Fichiers · HTTP · Scraping · Data</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════ PROTOCOLE ══════════ -->
+    <section id="protocole" class="section" aria-labelledby="titre-proto">
+      <p class="section-kicker">Protocole de l'agent</p>
+      <h2 id="titre-proto" class="section-title">Comment l'IA travaille ici</h2>
+      <ol class="steps">
+        <li class="step"><span class="step-num">1</span><div><h3>Lire AGENTS.md</h3><p>10 règles d'or chargées avant toute action : projets isolés, rien ne se supprime, tests obligatoires.</p></div></li>
+        <li class="step"><span class="step-num">2</span><div><h3>Analyser /projects</h3><p>Inventaire des projets existants, état des templates et des utilitaires avant de scaffolder.</p></div></li>
+        <li class="step"><span class="step-num">3</span><div><h3>Choisir &amp; scaffolder</h3><p>Un projet = un sous-dossier <code>projects/&lt;nom&gt;</code> copié depuis le bon template, jamais à la racine.</p></div></li>
+        <li class="step"><span class="step-num">4</span><div><h3>Tester &amp; documenter</h3><p>compileall + node --check + pytest/node --test au vert, puis journal dans <code>docs/JOURNAL.md</code> et commit propre.</p></div></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>Bac à Sable Universel</strong> — généré par l'IA · 2026-12-02</p>
+    <p class="footer-sub">AGENTS.md · docs/ARCHITECTURE.md · CI auto-check · 100 % auto-contenu, aucun réseau requis</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "web-html-tailwind-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Template web statique (HTML/JS/Tailwind) du Bac à Sable Universel",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "check": "node --check app.js"
+  }
+}
