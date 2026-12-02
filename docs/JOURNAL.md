@@ -2,6 +2,17 @@
 
 *Entrées datées (YYYY-MM-DD), les plus récentes en haut. Toute création notable ou décision structurante est consignée ici.*
 
+## 2026-12-02 — Publication GitHub confirmée
+
+**Auteur :** IA principale (session de livraison)
+
+- Dépôt cible : `https://github.com/DripMind/Arena-` (public, branche `main`).
+- Push initial : 32+ fichiers, commit `ab4992f` promu sur `origin/main` le 2026-12-02.
+- Le connecteur GitHub d'Arena n'étant pas disponible dans le bac à sable (statut `unsupported`), la publication a été effectuée via le token fourni par le propriétaire (fine-grained PAT, permission *Contents: Read and write*) — transport HTTPS ponctuel, aucune persistance du token dans la configuration git (remote = URL nue).
+- Recommandation enregistrée : révoquer les tokens temporaires après publication (voir conversation) et restreindre *Repository access* au seul dépôt `Arena-`.
+
+---
+
 ---
 
 ## 2026-12-02 — Initialisation complète du dépôt
