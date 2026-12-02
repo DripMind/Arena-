@@ -1,0 +1,7 @@
+# Revue automatique des contributions
+* @DripMind
+
+# Zones sensibles (toujours une review)
+/.github/ @DripMind
+/AGENTS.md @DripMind
+/.devcontainer/ @DripMind

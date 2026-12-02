@@ -1,7 +1,7 @@
 # hello-arena — Tableau de bord de démonstration
 
-Mini-application web interactive prouvant que le Bac à Sable Universel fonctionne.
-Elle liste **dynamiquement** les projets présents dans `/projects` et affiche la pile de l'environnement.
+Tableau de bord interactif (dashboard) — preuve vivante que le Bac à Sable Universel fonctionne.
+Liste **dynamiquement** les projets présents dans `/projects` et affiche la pile de l'environnement.
 
 ## Lancer
 
@@ -26,9 +26,14 @@ python generate_manifest.py --check  # vérifie sans écrire
 pytest -q test_manifest.py
 ```
 
-## Fonctionnalités du tableau de bord
+## Fonctionnalités du tableau de bord (v2.0)
 
+- **Palette de commandes** `Ctrl/Cmd+K` — 10 actions (recharger, exporter, thème, navigation…)
+- **Tri** des projets (nom A→Z, type, nombre de fichiers) + **surlignage** des correspondances (`<mark>`)
 - Recherche instantanée + filtres par type (Web / Python / Node.js / Données / Outils)
-- Compteurs animés (IntersectionObserver), thème clair/sombre persisté (`localStorage`)
-- Terminal de démonstration animé, toasts de confirmation, raccourcis clavier (`/` pour rechercher, `t` pour le thème)
+- **Export** du manifeste en JSON téléchargeable ; **badge « manifeste périmé »** au-delà de 7 jours
+- Thème clair/sombre **persisté et synchronisé avec le système**, file de toasts, horloge Paris live
+- **CSP stricte**, skip-link d'accessibilité, focus-trap + `Échap` dans les modales, feuille d'impression
+- Préférences utilisateur (thème, filtre, recherche, tri) persistées dans `localStorage`
+- Compteurs animés, terminal simulé, raccourcis `/`, `t`, `?`, `Échap`, `Ctrl+K`
 - 100 % auto-contenu : aucune ressource externe, aucun réseau requis

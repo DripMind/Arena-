@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T12:00:00+01:00",
+  "generated_at": "2026-12-02T15:00:00+01:00",
   "generator": "projects/hello-arena/generate_manifest.py",
   "repo": "bac-a-sable-universel",
   "projects": [
@@ -7,7 +7,7 @@
       "name": "hello-arena",
       "path": "projects/hello-arena",
       "type": "Web",
-      "description": "Mini-application web interactive prouvant que le Bac à Sable Universel fonctionne.",
+      "description": "Tableau de bord interactif (dashboard) — preuve vivante que le Bac à Sable Universel fonctionne.",
       "status": "actif",
       "stack": [
         "HTML",

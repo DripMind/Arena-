@@ -13,8 +13,6 @@
 
 ---
 
----
-
 ## 2026-12-02 — Initialisation complète du dépôt
 
 **Auteur :** IA principale (mission « Bac à Sable Universel »)

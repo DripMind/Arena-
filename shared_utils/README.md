@@ -9,6 +9,15 @@ Chaque module est importable **et** exécutable en démonstration (`python <modu
 | `api_client.py` | `get_json` / `post_json` avec timeout + retry + backoff | `python api_client.py https://api.github.com` |
 | `scraper.py` | `fetch_html`, `extract_links`, `extract_text` (urllib + HTMLParser) | `python scraper.py https://example.com` |
 | `data_utils.py` | JSON/CSV, déduplication, découpage, statistiques | `python data_utils.py` |
+| `validators.py` | URL http(s), e-mail, nom de fichier anti-traversal, `clamp`, `normalize_whitespace` | `python validators.py` |
+
+## Tests
+
+Chaque module a sa suite pytest (`test_*.py`). Depuis la racine :
+
+```bash
+pytest shared_utils -q
+```
 
 ## Import depuis un projet
 

@@ -5,6 +5,7 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,6 +27,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: |
+            templates/python-fastapi/requirements.txt
+            templates/python-cli/requirements.txt
 
       - name: Setup Node.js 20
         uses: actions/setup-node@v4

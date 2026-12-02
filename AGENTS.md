@@ -88,10 +88,11 @@ outils d'automatisation, jeux, traitement de données.
 │   ├── ARCHITECTURE.md       ← vision & décisions d'architecture
 │   └── JOURNAL.md            ← journal daté des créations/décisions
 ├── projects/                 ← 1 sous-dossier par projet (ex. : hello-arena)
-├── shared_utils/             ← utilitaires réutilisables (fichiers, API, scraping, données)
+├── shared_utils/             ← 5 utilitaires stdlib testés (fichiers, API, scraping, données, validation)
 └── templates/
     ├── web-html-tailwind/    ← template web statique (HTML/JS/Tailwind)
     ├── python-fastapi/       ← template API FastAPI / script Python
+    ├── python-cli/           ← template CLI argparse (sous-commandes, --json)
     └── nodejs-app/           ← template serveur Node.js (zéro dépendance)
 ```
 
@@ -126,4 +127,4 @@ outils d'automatisation, jeux, traitement de données.
 
 ---
 
-*Version 1.0 — 2026-12-02 — Maintenu par l'IA du Bac à Sable Universel. Toute évolution de ces règles passe par une mise à jour de ce fichier ET une entrée dans `docs/JOURNAL.md`.*
+*Version 2.0 — 2026-12-02 — Maintenu par l'IA du Bac à Sable Universel. Toute évolution de ces règles passe par une mise à jour de ce fichier ET une entrée dans `docs/JOURNAL.md`. Feuille de route des améliorations : `docs/IMPROVEMENTS.md`.*
